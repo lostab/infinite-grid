@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <meta name="theme-color" content="#1a1a2e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>∞</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+
+  <!-- 悬浮操作面板 -->
+  <div id="panel" class="panel hidden" role="dialog" aria-modal="true">
+    <div class="panel-header">
+      <h3 id="panel-title">格子 (0, 0)</h3>
+      <button id="panel-close" class="btn-icon" aria-label="关闭">✕</button>
+    </div>
+
+    <div class="panel-body">
+      <!-- 状态：空闲 -->
+      <div id="state-empty" class="panel-state">
+        <p class="hint">此格子尚未被占领</p>
+        <div class="upload-area" id="upload-area">
+          <input type="file" id="file-input" accept="image/*" hidden />
+          <button id="btn-upload" class="btn btn-primary">上传图片 (必填)</button>
+          <p class="hint small">支持 JPG/PNG/WebP，最大 2MB</p>
+        </div>
+        <div class="form-group">
+          <label for="link-input">关联链接 (选填)</label>
+          <input type="url" id="link-input" placeholder="https://example.com" />
+        </div>
+        <button id="btn-pay" class="btn btn-success" disabled>支付 0.99 USDT 占领</button>
+      </div>
+
+      <!-- 状态：已占领 -->
+      <div id="state-occupied" class="panel-state hidden">
+        <img id="occupied-img" src="" alt="格子内容" />
+        <div id="occupied-link-wrap" class="hidden">
+          <a id="occupied-link" href="#" target="_blank" rel="noopener">访问链接 →</a>
+        </div>
+        <p class="meta">占领者: <span id="occupier">匿名</span></p>
+        <p class="meta small">区块高度: <span id="block-height">-</span></p>
+      </div>
+
+      <!-- 状态：处理中 -->
+      <div id="state-loading" class="panel-state hidden">
+        <div class="spinner"></div>
+        <p id="loading-text">正在处理...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 顶部状态栏 -->
+  <div id="topbar" class="topbar">
+    <div class="topbar-left">
+      <span class="logo">∞</span>
+      <span class="divider">|</span>
+      <span id="coord-display" class="coord">正在加载...</span>
+    </div>
+    <div class="topbar-right">
+      <button id="btn-theme" class="btn-icon" title="切换主题" aria-label="切换主题">🌗</button>
+      <button id="btn-lang" class="btn-icon" title="切换语言" aria-label="切换语言">中</button>
+    </div>
+  </div>
+
+  <!-- 底部页脚 -->
+  <footer id="footer" class="footer">
+    <div class="footer-left">
+      <span>© 2026 Infinite Grid</span>
+    </div>
+    <div class="footer-right">
+      <a href="#about" id="link-about">About</a>
+      <span class="divider">|</span>
+      <a href="#help" id="link-help">Help</a>
+    </div>
+  </footer>
+
+  <!-- 底部提示 -->
+  <div id="toast" class="toast hidden" role="alert"></div>
+
+  <script type="module" src="/app.js?v=4"></script>
+</body>
+</html>

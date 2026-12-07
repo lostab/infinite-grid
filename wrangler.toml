@@ -1,0 +1,17 @@
+name = "infinite-grid"
+compatibility_date = "2026-03-01"
+pages_build_output_dir = "."
+
+[vars]
+ENVIRONMENT = "production"
+
+# 绑定 D1 数据库 (已创建: 2026-12-07)
+[[d1_databases]]
+binding = "DB"
+database_name = "grid-db"
+database_id = "4bee7093-df00-4453-aac5-f5c98f5bd391"
+
+# 绑定 R2 存储桶 (已创建: 2026-12-07)
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "grid-images"

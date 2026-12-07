@@ -1,0 +1,15 @@
+# Cloudflare Pages / Workers
+.wrangler/
+.env
+node_modules/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
